@@ -98,4 +98,28 @@ public class Main {
                 Telefon: %s""".formatted(contact.getName(), contact.getEmail(), contact.getPhone()));
     }
 
+    // funktion för att redigera specifik kontakt
+    void editContact() {
+        Contact contact = selectContact();
+        if (contact == null) return;
+
+        IO.println("Lämna fältet tomt för att behålla nuvarande värde.");
+
+        contact.setName(readName("Nytt namn", contact.getName()));
+        contact.setEmail(readMail("Ny e-post", contact.getEmail()));
+        contact.setPhone(readPhone("Nytt telefonnummer", contact.getPhone()));
+
+        saveContacts();
+        IO.println("Kontakten har uppdaterats.");
+    }
+    // funktion för att radera specifik kontakt
+    void deleteContact() {
+        Contact contact = selectContact();
+        if (contact == null) return;
+
+        contacts.remove(contact);
+        saveContacts();
+        IO.println("Kontakten " + contact.getName() + " har tagits bort.");
+    }
+
 }
