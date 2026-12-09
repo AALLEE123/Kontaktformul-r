@@ -17,4 +17,34 @@ public class Main {
     final String SEPARATOR = ";";
     final ArrayList<Contact> contacts = new ArrayList<>();
     final Scanner scanner = new Scanner(System.in);
+
+    void main() {
+
+        loadContacts();
+
+        boolean running = true;
+        while (running) {
+            clearScreen();
+            showMenu();
+            int choice = readInt("Ditt val: ");
+            // lista med de olika valen
+            switch (choice) {
+                case 1 -> addContact();
+                case 2 -> showAllContacts();
+                case 3 -> showContact();
+                case 4 -> editContact();
+                case 5 -> deleteContact();
+                case 0 -> {
+                    IO.println("Hej då!");
+                    running = false;
+                }
+                default -> IO.println("Okänt menyval, välj ett nummer mellan 0 och 5.");
+            }
+
+            if (running) {
+                IO.print("\nTryck Enter för att fortsätta...");
+                scanner.nextLine();
+            }
+        }
+    }
 }
