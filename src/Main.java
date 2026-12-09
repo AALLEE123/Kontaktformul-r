@@ -226,5 +226,19 @@ public class Main {
             IO.println("Kunde inte läsa filen " + FILE_NAME + ": " + e.getMessage());
         }
     }
+    // skriver alla kontakter till filen: namn;e-post;telefon
+    void saveContacts() {
+        List<String> lines = new ArrayList<>();
+        for (Contact contact : contacts) {
+            lines.add(contact.getName() + SEPARATOR + contact.getEmail() + SEPARATOR + contact.getPhone());
+        }
 
+        try {
+            Files.write(Path.of(FILE_NAME), lines);
+        } catch (IOException e) {
+            IO.println("Kunde inte spara till filen " + FILE_NAME + ": " + e.getMessage());
+        }
+    }
 }
+
+
