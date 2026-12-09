@@ -63,7 +63,16 @@ public class Main {
                 0. Avsluta
                 """);
     }
+    // funktion för att lägga till kontakt
+    void addContact() {
+        String name = readName("Namn: ");
+        String email = readMail("E-post: ");
+        String phone = readPhone("Telefon: ");
 
+        contacts.add(new Contact(name, email, phone));
+        saveContacts();
+        IO.println("Kontakten har lagts till.");
+    }
 
 
 }
