@@ -47,4 +47,23 @@ public class Main {
             }
         }
     }
+    // rensar skärmen varje gång man gör ett val
+    void clearScreen() {
+        IO.print("\033[H\033[2J");
+    }
+
+    void showMenu() {
+        IO.println("""
+                === KONTAKTBOK ===
+                1. Lägg till kontakt
+                2. Visa alla kontakter
+                3. Visa en kontakt
+                4. Redigera kontakt
+                5. Ta bort kontakt
+                0. Avsluta
+                """);
+    }
+
+
+
 }
