@@ -86,6 +86,16 @@ public class Main {
             IO.println((i + 1) + ". " + contacts.get(i).getName());
         }
     }
+    // funktion för att visa specifik kontakt
+    void showContact() {
+        Contact contact = selectContact();
+        if (contact == null) return;
 
+        IO.println("""
+                --- Kontakt ---
+                Namn:    %s
+                E-post:  %s
+                Telefon: %s""".formatted(contact.getName(), contact.getEmail(), contact.getPhone()));
+    }
 
 }
