@@ -1,5 +1,7 @@
-Detta är mitt kontaktformulär. Den är väldigt enkel att använda. Du kommer få välja mellan 1-5 samt 0 och har möjlighet att lägga till kontakt, visa alla kontakter, visa en specifik kontakt, redigera specifika kontakter, ta bort kontakter eller avsluta. Du fyller i ditt val efter Ditt val: .
+Detta är min kontaktbok. Programmet är väldigt enkelt att använda. Du får välja mellan 1-5 samt 0 och har möjlighet att lägga till kontakt, visa alla kontakter, visa en specifik kontakt, redigera specifika kontakter, ta bort kontakter eller avsluta. Du skriver in ditt val vid prompten "Ditt val".
 Jag har gjort så att varje kontakt som skapas sparas i kontakter.txt och de sparas även om man stänger ner programmet och sedan öppnar det igen.
-Jag har lagt till valideringar så att varje input blir rätt. Namn får till exempel inte innehålla siffror, medans telefonnummer måste innehålla siffror och mail måste skrivas username@domain.topdomain.
-Varje gång man gör ett val i menyn så åkallas clearScreen, som "rensar" skärmen så det ser bra ut när man ska fylla i nästa.
-Jag har testat koden och allting ska fungera enligt plan.
+Jag har lagt till valideringar så att varje input blir rätt. Namn får till exempel inte innehålla siffror, medan telefonnummer måste innehålla siffror och mail måste skrivas username@domain.topdomain.
+Varje gång man gör ett val i menyn så anropas clearScreen, som "rensar" skärmen så det ser bra ut när man ska fylla i nästa.
+Jag har testat att lägga till kontakter, redigera kontakter, visa listan, visa specifika kontakter, ta bort kontakter och även valideringen. Jag hade problem med att spara kontakter i filen kontakter.txt men jag löste det med hjälp av metoden saveContacts(), som först skapar en tom lista med textrader och sedan körs en loop som går igenom varje Contact i contacts. 
+För varje kontakt sätts en rad ihop av namn, e-post och telefon. Path.of(FILE_NAME) gör om filnamnet till en sökväg och Files.write skriver alla rader i lines till den filen med en radbrytning efter varje. 
+Jag använder mig av Java SDK version 25. 
