@@ -122,4 +122,109 @@ public class Main {
         IO.println("Kontakten " + contact.getName() + " har tagits bort.");
     }
 
+    // validering
+
+    String readLine(String prompt) {
+        IO.print(prompt);
+        return scanner.nextLine().trim();
+    }
+
+    int readInt(String prompt) {
+        while (true) {
+            try {
+                return Integer.parseInt(readLine(prompt));
+            } catch (NumberFormatException e) {
+                IO.println("Ogiltig inmatning, skriv en siffra.");
+            }
+        }
+    }
+
+    String readValidated(String prompt, String regex, String errorMessage) {
+        return readValidated(prompt, regex, errorMessage, null);
+    }
+
+    // om current inte är null: tom inmatning behåller nuvarande värde
+    String readValidated(String prompt, String regex, String errorMessage, String current) {
+        while (true) {
+            String input = readLine(prompt);
+            if (current != null && input.isBlank()) {
+                return current;
+            }
+            if (input.matches(regex)) {
+                return input;
+            }
+            IO.println(errorMessage);
+        }
+    }
+
+    // måste innehålla bokstäver och inga specialtecken
+    String readName(String prompt) {
+        return readValidated(prompt, NAME_REGEX, "Vänligen fyll i ett giltigt namn");
+    }
+
+    String readName(String prompt, String current) {
+        return readValidated(prompt + " (" + current + "): ", NAME_REGEX,
+                "Vänligen fyll i ett giltigt namn", current);
+    }
+
+    // måste innehålla siffror
+    String readPhone(String prompt) {
+        return readValidated(prompt, PHONE_REGEX, "Vänligen fyll i ett giltigt nummer");
+    }
+
+    String readPhone(String prompt, String current) {
+        return readValidated(prompt + " (" + current + "): ", PHONE_REGEX,
+                "Vänligen fyll i ett giltigt nummer", current);
+    }
+
+    // måste innehålla strukturen username@domain.topdomain
+    String readMail(String prompt) {
+        return readValidated(prompt, MAIL_REGEX, "Vänligen fyll i en giltig E-post adress");
+    }
+
+    String readMail(String prompt, String current) {
+        return readValidated(prompt + " (" + current + "): ", MAIL_REGEX,
+                "Vänligen fyll i en giltig E-post adress", current);
+    }
+
+    // returnerar den valda kontakten eller null om ingen är vald
+    Contact selectContact() {
+        if (contacts.isEmpty()) {
+            IO.println("Kontaktlistan är tom.");
+            return null;
+        }
+
+        showAllContacts();
+        int number = readInt("Ange kontaktens nummer: ");
+
+        if (number < 1 || number > contacts.size()) {
+            IO.println("Det finns ingen kontakt med nummer " + number + ".");
+            return null;
+        }
+        return contacts.get(number - 1);
+    }
+
+    // läser in kontakter från filen. Finns ingen fil ännu startar vi med en tom lista.
+    void loadContacts() {
+        Path path = Path.of(FILE_NAME);
+        if (!Files.exists(path)) {
+            return;
+        }
+
+        try {
+            List<String> lines = Files.readAllLines(path);
+            for (String line : lines) {
+                if (line.isBlank()) continue;
+
+                String[] parts = line.split(SEPARATOR);
+                if (parts.length != 3) {
+                    continue; // hoppa över rader som inte har rätt format
+                }
+                contacts.add(new Contact(parts[0], parts[1], parts[2]));
+            }
+        } catch (IOException e) {
+            IO.println("Kunde inte läsa filen " + FILE_NAME + ": " + e.getMessage());
+        }
+    }
+
 }
