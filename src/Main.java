@@ -74,5 +74,18 @@ public class Main {
         IO.println("Kontakten har lagts till.");
     }
 
+    // funktion för att visa hela kontaktlistan
+    void showAllContacts() {
+        if (contacts.isEmpty()) {
+            IO.println("Kontaktlistan är tom.");
+            return;
+        }
+
+        IO.println("--- Alla kontakter ---");
+        for (int i = 0; i < contacts.size(); i++) {
+            IO.println((i + 1) + ". " + contacts.get(i).getName());
+        }
+    }
+
 
 }
